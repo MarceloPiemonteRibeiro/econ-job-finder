@@ -45,7 +45,7 @@ ROLE_RE = re.compile(
     r"lecturer|professor|post-?doc|economist", re.I)
 # Roles to drop: too senior (assoc/full prof), too junior (PhD/doctoral student), or internships
 ACAD_EXCLUDE = re.compile(r"associate professor|full professor|\bph\.?d\b|\bdoctoral\b|pre-?doctoral|predoctoral", re.I)
-INTERN_EXCLUDE = re.compile(r"\binterns?\b|\biterns?\b|\binternships?\b|\broster\b|\btalent\s*pool\b", re.I)
+INTERN_EXCLUDE = re.compile(r"\binterns?\b|\biterns?\b|\binternships?\b|\broster\b|\btalent\s*pool\b|\bpre-?doc", re.I)
 
 # ── employer ATS feeds (clean JSON) ─────────────────────────────────────────
 WORKDAY = [
