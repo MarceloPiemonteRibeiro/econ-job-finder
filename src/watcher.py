@@ -386,6 +386,28 @@ def adapter_unjobnet(cap=60):
                 break
 
 
+def adapter_ajo():
+    # AcademicJobsOnline, economics listing (/ajo/Econ). Rows group under an institution <h3>;
+    # each job: [<a .../ajo/jobs/{id}>code</a>] <span>Title</span> (deadline YYYY/MM/DD ...).
+    h = curl_get("https://academicjobsonline.org/ajo/Econ") or urllib_get("https://academicjobsonline.org/ajo/Econ")
+    org = "AcademicJobsOnline"; seen = set()
+    for m in re.finditer(
+            r'<h3[^>]*class="x1"[^>]*>\s*<a[^>]+href="/ajo/[^"]+"[^>]*>([^<]+)</a>'
+            r'|<li>\[<a[^>]+href="/ajo/jobs/(\d+)"[^>]*>[^<]*</a>\]\s*<span[^>]*>([^<]+)</span>'
+            r'(?:[^(]*\(deadline\s*(\d{4}/\d{2}/\d{2}))?', h, re.S):
+        if m.group(1):                      # institution header → current org
+            org = html.unescape(m.group(1)).strip()
+            continue
+        jid, title, dl = m.group(2), html.unescape(m.group(3)).strip(), (m.group(4) or "")
+        if not jid or jid in seen:
+            continue
+        seen.add(jid)
+        if not ROLE_RE.search(title) or INTERN_EXCLUDE.search(title):
+            continue
+        yield {"source": "AJO", "org": org, "ext_id": jid, "title": title[:130],
+               "loc": "", "deadline": dl, "url": f"https://academicjobsonline.org/ajo/jobs/{jid}", "scan": title.lower()}
+
+
 MAXPAGES = 8   # paginate aggregators up to this many pages; stop early when a page adds nothing new
 
 
@@ -1705,7 +1727,7 @@ def parse_sources():
 # Labels of the hand-written adapters wired in main() — keep in sync. The Workday / SmartRecruiters /
 # GENERIC_SITES / ALERT_SENDERS / OPEN_BOARDS labels are read from their own lists.
 AGGREGATORS = ["UNjobs", "jobs.ac.uk", "Inomics", "Euraxess", "Impactpool", "ReliefWeb", "CAGI", "Economist Jobs",
-               "UNtalent", "UNjobNet"]
+               "UNtalent", "UNjobNet", "AJO"]
 PAGE_ADAPTERS = ["EBRD", "CEB", "AIIB", "ADB", "BSTDB", "BIS", "HKMA", "J-PAL", "UNU-WIDER", "Bank of Finland",
                  "CEPAL", "WZB", "Ecorys", "CRA", "CREI", "SIAW", "WTO", "UNU", "CMCC",
                  "Brattle", "Moodys", "CGD", "Safra", "ifo", "AfDB", "Avenir Suisse", "MNB (Hungary)"]
@@ -2086,7 +2108,7 @@ def main():
              + list(adapter_wto_page()) + list(adapter_economist()) + list(adapter_generic())
              + list(adapter_afdb()) + list(adapter_avenir()) + list(adapter_mnb()) + list(adapter_rss())
              + list(adapter_impactpool()) + list(adapter_reliefweb())
-             + list(adapter_untalent()) + list(adapter_unjobnet())
+             + list(adapter_untalent()) + list(adapter_unjobnet()) + list(adapter_ajo())
              + list(adapter_cagi()) + list(adapter_imap())
              + list(adapter_open_boards())
              + list(adapter_ejm()) + list(adapter_joe()))

@@ -33,7 +33,10 @@ sources:
   - {name: "Euraxess (EU research jobs)", url: "https://euraxess.ec.europa.eu/jobs/search", type: html, note: "EU-wide, incl. many central banks & institutes.", status: directly, how: "aggregator"}
   - {name: "Academic Positions", url: "https://academicpositions.com/find-jobs?category=economics", type: html, status: alert, how: "IMAP · Email alerts active"}
   - {name: "jobs.ac.uk", url: "https://www.jobs.ac.uk/search/economics", type: html, note: "UK academia.", status: directly, how: "aggregator"}
-  - {name: "HigherEdJobs (economics)", url: "https://www.higheredjobs.com/faculty/search.cfm?JobCat=101", type: html, note: "US academia.", status: ignored, how: "US academia"}
+  - {name: "HigherEdJobs (economics)", url: "https://www.higheredjobs.com/faculty/search.cfm?JobCat=101", type: html, note: "US academia. Incapsula WAF blocks scraping incl. RSS; set an email alert.", status: ignored, how: "US academia · WAF-blocked"}
+  - {name: "AJO (Academic Jobs Online)", url: "https://academicjobsonline.org/ajo/Econ", type: html, note: "Academic econ board. Scrapes the /ajo/Econ listing (title + deadline + institution).", status: directly, how: "aggregator"}
+  - {name: "SSRN JANDA (job openings)", url: "https://www.ssrn.com/index.cfm/en/janda/job-openings", type: manual, note: "JS-rendered (cdn.ssrn.com shell); no scrapable links. Check manually.", status: blocked, how: "JS SPA"}
+  - {name: "Interfolio", url: "https://apply.interfolio.com/positions", type: manual, note: "JS SPA + login (account.interfolio.com); per-institution, no public feed. Check manually.", status: blocked, how: "JS SPA / login"}
   - {name: "OpenPostdoc", url: "https://www.openpostdoc.org/board?field=Economics", type: html, note: "Postdoc listings. Also scrapes Political Science.", status: directly, how: "dedicated · Economics + PolSci fields"}
   - {name: "OpenFacultyJobs", url: "https://www.openfacultyjobs.com/board?field=Political+Science", type: html, note: "Faculty listings. Also scrapes Economics field.", status: directly, how: "dedicated · Economics + PolSci fields"}
 
