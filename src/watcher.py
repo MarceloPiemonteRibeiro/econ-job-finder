@@ -408,6 +408,36 @@ def adapter_ajo():
                "loc": "", "deadline": dl, "url": f"https://academicjobsonline.org/ajo/jobs/{jid}", "scan": title.lower()}
 
 
+_IDEA_JOB = re.compile(
+    r"id:\s*'([^']+)'[\s\S]*?"
+    r"title:\s*'((?:\\.|[^'])*)'[\s\S]*?"
+    r"org:\s*'((?:\\.|[^'])*)'[\s\S]*?"
+    r"location:\s*'((?:\\.|[^'])*)'[\s\S]*?"
+    r"deadline:\s*(?:'([^']*)'|null)[\s\S]*?"
+    r"url:\s*'([^']*)'")
+
+
+def _jsstr(s):
+    return s.replace("\\'", "'").replace('\\"', '"').replace("\\n", " ").strip()
+
+
+def adapter_idea():
+    # IDEA (devecon.org): curated development-economics board. The whole job list is baked into
+    # a devecon-jobs.js file as flat JS objects (id/title/org/location/deadline/url). Read the
+    # page, find the current (cache-busted) js filename, then parse the objects out of it.
+    base = "https://idea.devecon.org/"
+    page = curl_get(base + "jobs.html") or urllib_get(base + "jobs.html") or ""
+    m = re.search(r'src="(assets/js/devecon-jobs\.js[^"]*)"', page)
+    js_url = base + (m.group(1) if m else "assets/js/devecon-jobs.js")
+    js = curl_get(js_url) or urllib_get(js_url) or ""
+    for jid, title, org, loc, dl, url in _IDEA_JOB.findall(js):
+        title, org, loc = _jsstr(title), _jsstr(org), _jsstr(loc)
+        if not ROLE_RE.search(title) or INTERN_EXCLUDE.search(title):
+            continue
+        yield {"source": "IDEA", "org": org[:90], "ext_id": jid, "title": title[:130],
+               "loc": loc, "deadline": dl, "url": url, "scan": (title + " " + org).lower()}
+
+
 MAXPAGES = 8   # paginate aggregators up to this many pages; stop early when a page adds nothing new
 
 
@@ -1727,7 +1757,7 @@ def parse_sources():
 # Labels of the hand-written adapters wired in main() — keep in sync. The Workday / SmartRecruiters /
 # GENERIC_SITES / ALERT_SENDERS / OPEN_BOARDS labels are read from their own lists.
 AGGREGATORS = ["UNjobs", "jobs.ac.uk", "Inomics", "Euraxess", "Impactpool", "ReliefWeb", "CAGI", "Economist Jobs",
-               "UNtalent", "UNjobNet", "AJO"]
+               "UNtalent", "UNjobNet", "AJO", "IDEA"]
 PAGE_ADAPTERS = ["EBRD", "CEB", "AIIB", "ADB", "BSTDB", "BIS", "HKMA", "J-PAL", "UNU-WIDER", "Bank of Finland",
                  "CEPAL", "WZB", "Ecorys", "CRA", "CREI", "SIAW", "WTO", "UNU", "CMCC",
                  "Brattle", "Moodys", "CGD", "Safra", "ifo", "AfDB", "Avenir Suisse", "MNB (Hungary)"]
@@ -2109,6 +2139,7 @@ def main():
              + list(adapter_afdb()) + list(adapter_avenir()) + list(adapter_mnb()) + list(adapter_rss())
              + list(adapter_impactpool()) + list(adapter_reliefweb())
              + list(adapter_untalent()) + list(adapter_unjobnet()) + list(adapter_ajo())
+             + list(adapter_idea())
              + list(adapter_cagi()) + list(adapter_imap())
              + list(adapter_open_boards())
              + list(adapter_ejm()) + list(adapter_joe()))

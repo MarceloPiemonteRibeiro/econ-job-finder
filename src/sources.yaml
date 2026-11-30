@@ -47,6 +47,7 @@ sources:
   - {name: "UNtalent", url: "https://untalent.org/jobs", type: html, note: "UN-system aggregator. Scraped with econ search terms.", status: directly, how: "aggregator"}
   - {name: "UNjobNet", url: "https://www.unjobnet.org/jobs", type: html, note: "UN-system aggregator. Scraped with econ search terms.", status: directly, how: "aggregator"}
   - {name: "UN Hiring Index", url: "https://unvacancies.org/un-hiring-index", type: html, status: alert, how: "your alert"}
+  - {name: "IDEA (DevEcon)", url: "https://idea.devecon.org/jobs.html", type: html, note: "Curated development-economics board; jobs parsed from its embedded JS list.", status: directly, how: "aggregator"}
   - {name: "Impactpool", url: "https://www.impactpool.org/jobs", type: html, note: "Major UN/IO board.", status: directly, how: "aggregator"}
   - {name: "Devex", url: "https://www.devex.com/jobs/search", type: html, note: "International development.", status: alert, how: "IMAP (needs signup) · Pre-wired, needs your email alert signup"}
   - {name: "ReliefWeb Jobs", url: "https://reliefweb.int/jobs", type: html, status: directly, how: "aggregator"}
