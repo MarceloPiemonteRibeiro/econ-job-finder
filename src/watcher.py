@@ -646,6 +646,26 @@ def adapter_aiib():
                "scan": (title + " " + dept).lower(), "extra": [dept] if dept else []}
 
 
+def adapter_aiib_sf():
+    # AIIB live vacancies now live on a SuccessFactors board (jobs.aiib.org). Tiles are JS-rendered,
+    # but every job is in /sitemap.xml as a server-rendered /job/{slug}/{id}/ page. Pre-filter on the
+    # slug so we only fetch pages for role matches, then take the clean title from the page <title>.
+    sm = curl_get("https://jobs.aiib.org/sitemap.xml") or urllib_get("https://jobs.aiib.org/sitemap.xml") or ""
+    for u in re.findall(r"<loc>\s*(https://jobs\.aiib\.org/job/[^<\s]+?)\s*</loc>", sm):
+        u = html.unescape(u)
+        m = re.search(r"/job/(.+?)/(\d+)/?$", u)
+        if not m:
+            continue
+        slug = urllib.parse.unquote(m.group(1))
+        if not ROLE_RE.search(slug) or INTERN_EXCLUDE.search(slug):
+            continue
+        page = curl_get(u) or urllib_get(u) or ""
+        tm = re.search(r"<title>(.*?)</title>", page, re.S)
+        title = re.split(r"\s+Job Details\b", html.unescape(tm.group(1)))[0].strip() if tm else slug.replace("-", " ")
+        yield {"source": "AIIB", "org": "AIIB", "ext_id": m.group(2), "title": title[:130],
+               "loc": "Beijing", "deadline": "", "url": u, "scan": title.lower()}
+
+
 def adapter_adb():
     """ADB careers: Drupal table at /work-with-us/careers/current-opportunities."""
     h = urllib_get("https://www.adb.org/work-with-us/careers/current-opportunities")
@@ -2127,7 +2147,7 @@ def main():
     items = (list(adapter_workday()) + list(adapter_smartrecruiters()) + list(adapter_oracle_cx())
              + list(adapter_greenhouse()) + list(adapter_teamtailor()) + list(adapter_unjobs())
              + list(adapter_jobsacuk()) + list(adapter_inomics()) + list(adapter_euraxess())
-             + list(adapter_ebrd()) + list(adapter_ceb()) + list(adapter_aiib())
+             + list(adapter_ebrd()) + list(adapter_ceb()) + list(adapter_aiib()) + list(adapter_aiib_sf())
              + list(adapter_adb()) + list(adapter_bstdb())
              + list(adapter_bis()) + list(adapter_hkma())
              + list(adapter_jpal()) + list(adapter_unu_wider())
