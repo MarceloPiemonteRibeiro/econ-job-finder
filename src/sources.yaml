@@ -84,7 +84,8 @@ sources:
   - {name: "IDB Invest", url: "https://www.idbinvest.org/en/careers", type: html, status: alert, how: "your alert"}
   - {name: "CAF (Dev Bank of Latin America)", url: "https://www.caf.com/en/about-caf/talent/", type: html, note: "Caracas/regional. ES advantage.", status: blocked, how: "JS app"}
   - {name: "ADB (Asian Development Bank)", url: "https://www.adb.org/careers", type: html, note: "Manila. ADBI research inst in Tokyo.", status: directly, how: "dedicated (urllib) · Bypasses Cloudflare"}
-  - {name: "AIIB", url: "https://www.aiib.org/en/opportunities/career/job-vacancies/index.html", type: html, note: "Beijing. (= your 'AIB', confirmed.)", status: directly, how: "dedicated · JSON + HTML"}
+  - {name: "AIIB", url: "https://www.aiib.org/en/opportunities/career/job-vacancies/index.html", type: html, note: "Beijing. www.aiib.org scrape only shows future opportunities; live staff vacancies moved to the SuccessFactors board below.", status: directly, how: "dedicated · JSON + HTML"}
+  - {name: "AIIB Careers (SuccessFactors)", url: "https://jobs.aiib.org/search/", type: html, note: "Live staff vacancies. SAP SuccessFactors board, JS-rendered via internal API — not scrapable; sign up to the AIIB Talent Community for email alerts.", status: alert, how: "Talent Community signup → IMAP"}
   - {name: "AfDB (African Development Bank)", url: "https://www.afdb.org/en/about-careers/current-vacancies", type: html, note: "Abidjan. FR advantage. Scraped from /en/vacancy/ links (follow redirects).", status: directly, how: "careers page"}
   - {name: "IsDB (Islamic Development Bank)", url: "https://careers.isdb.org/", type: html, note: "Jeddah.", status: alert, how: "your alert"}
   - {name: "NDB (New Development Bank / BRICS)", url: "https://www.ndb.int/careers/", type: html, note: "Shanghai.", status: alert, how: "your alert"}
@@ -263,6 +264,8 @@ sources:
   - {name: "AQR Capital", url: "https://careers.aqr.com/", type: html, note: "Quant, hires PhDs.", status: directly, how: "Greenhouse API"}
   - {name: "Bridgewater Associates", url: "https://www.bridgewater.com/working-at-bridgewater", type: html, note: "Macro.", status: blocked, how: "JS SPA"}
   - {name: "Man Group", url: "https://www.man.com/careers", type: html, note: "Quant/macro.", status: directly, how: "Greenhouse API"}
+  - {name: "UChicago Economics", url: "https://job-boards.greenhouse.io/universityofchicagoeconomics", type: html, note: "UChicago Econ dept: postdocs, RDC, research roles.", status: directly, how: "Greenhouse API"}
+  - {name: "UChicago BFI", url: "https://job-boards.greenhouse.io/bfiprep", type: html, note: "Becker Friedman Institute: research professional / pre-doc roles.", status: directly, how: "Greenhouse API"}
 
   # ═══════════════════════════════════════════════════════════
   # PRIVATE SECTOR — Commodities & energy  (your energy angle)

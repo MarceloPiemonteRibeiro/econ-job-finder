@@ -79,6 +79,8 @@ ORACLE_CX = [
 GREENHOUSE = [
     ("AQR Capital", "aqr"),
     ("Man Group", "mangroup"),
+    ("UChicago Economics", "universityofchicagoeconomics"),
+    ("UChicago BFI", "bfiprep"),  # Becker Friedman Institute — research professional / predoc roles
 ]
 
 # ── TeamTailor career sites (public RSS at <host>/jobs.rss) ──
